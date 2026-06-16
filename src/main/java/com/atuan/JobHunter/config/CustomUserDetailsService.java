@@ -1,10 +1,12 @@
-package com.atuan.JobHunter.service;
+package com.atuan.JobHunter.config;
 
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
+
+import com.atuan.JobHunter.service.UserService;
 
 @Component("userDetailsService")
 public class CustomUserDetailsService implements UserDetailsService {

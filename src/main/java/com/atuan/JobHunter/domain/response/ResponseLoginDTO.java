@@ -1,4 +1,4 @@
-package com.atuan.JobHunter.domain.dto;
+package com.atuan.JobHunter.domain.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

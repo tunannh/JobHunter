@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.atuan.JobHunter.domain.Company;
-import com.atuan.JobHunter.domain.dto.ResponsePaginationDTO;
+import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
 import com.atuan.JobHunter.service.CompanyService;
 
 import jakarta.validation.Valid;

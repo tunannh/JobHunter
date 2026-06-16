@@ -7,9 +7,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.atuan.JobHunter.domain.Company;
-import com.atuan.JobHunter.domain.dto.Meta;
-import com.atuan.JobHunter.domain.dto.ResponsePaginationDTO;
+import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
 import com.atuan.JobHunter.repository.CompanyRepository;
+import com.atuan.JobHunter.util.exceptionHandler.NotExistsException;
 
 @Service
 public class CompanyService {
@@ -27,12 +27,13 @@ public class CompanyService {
 
     public ResponsePaginationDTO getAllCompany(Pageable pageable) {
         Page<Company> pageCompany = this.companyRepository.findAll(pageable);
-        Meta meta = new Meta();
+        ResponsePaginationDTO response = new ResponsePaginationDTO();
+        ResponsePaginationDTO.Meta meta = response.new Meta();
         meta.setCurrentPage(pageable.getPageNumber());
         meta.setLimit(pageable.getPageSize());
         meta.setTotalPage(pageCompany.getTotalPages());
         meta.setTotalElements(pageCompany.getTotalElements());
-        ResponsePaginationDTO response = new ResponsePaginationDTO();
+
         response.setMeta(meta);
         response.setResult(pageCompany.getContent());
 
@@ -44,7 +45,7 @@ public class CompanyService {
         if (optional.isPresent()) {
             return optional.get();
         } else
-            return null;
+            throw new NotExistsException("Company không tồn tại");
     }
 
     public Company updateCompany(Company company, long id) {

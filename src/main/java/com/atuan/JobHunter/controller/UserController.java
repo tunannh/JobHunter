@@ -15,9 +15,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.atuan.JobHunter.domain.User;
-import com.atuan.JobHunter.domain.dto.CreateUserDTO;
-import com.atuan.JobHunter.domain.dto.FetchUserDTO;
-import com.atuan.JobHunter.domain.dto.ResponsePaginationDTO;
+import com.atuan.JobHunter.domain.response.ResCreateUserDTO;
+import com.atuan.JobHunter.domain.response.ResFetchUserDTO;
+import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
 import com.atuan.JobHunter.service.UserService;
 import com.atuan.JobHunter.util.annotation.ApiMessage;
 import com.atuan.JobHunter.util.exceptionHandler.EmailAlreadyExistsException;
@@ -38,13 +38,15 @@ public class UserController {
 
     @PostMapping("/users")
     @ApiMessage("Tạo mới người dùng thành công")
-    public ResponseEntity<CreateUserDTO> createUser(@Valid @RequestBody User newUser) {
+    public ResponseEntity<ResCreateUserDTO> createUser(@Valid @RequestBody User newUser) {
         if (this.userService.isEmailExists(newUser.getEmail())) {
             throw new EmailAlreadyExistsException("Email đã tồn tại");
         }
         newUser.setPassword(this.passwordEncoder.encode(newUser.getPassword()));
+
         User savedUser = this.userService.handleSaveUser(newUser);
-        CreateUserDTO createUserDTO = this.userService.handleCreateUserDTO(savedUser);
+        ResCreateUserDTO createUserDTO = this.userService.handleCreateUserDTO(savedUser);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(createUserDTO);
     }
 
@@ -57,9 +59,9 @@ public class UserController {
 
     @GetMapping("/users/{id}")
     @ApiMessage("Lấy user theo Id")
-    public ResponseEntity<FetchUserDTO> getUserById(@PathVariable("id") long id) {
+    public ResponseEntity<ResFetchUserDTO> getUserById(@PathVariable("id") long id) {
         User user = this.userService.handleGetUserById(id);
-        FetchUserDTO userDTO = this.userService.fetchUserDTO(user);
+        ResFetchUserDTO userDTO = this.userService.fetchUserDTO(user);
         return ResponseEntity.ok(userDTO);
     }
 
@@ -81,7 +83,7 @@ public class UserController {
 
     @PutMapping("/users/{id}")
     @ApiMessage("Cập nhật user thành công")
-    public ResponseEntity<FetchUserDTO> putMethodName(@RequestBody User updatedUser, @PathVariable("id") long id) {
+    public ResponseEntity<ResFetchUserDTO> putMethodName(@RequestBody User updatedUser, @PathVariable("id") long id) {
         User userUpdated = this.userService.handleUpdateUser(updatedUser, id);
         return ResponseEntity.ok(this.userService.fetchUserDTO(userUpdated));
     }

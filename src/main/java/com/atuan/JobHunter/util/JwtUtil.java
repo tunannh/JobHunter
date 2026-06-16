@@ -22,7 +22,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.stereotype.Service;
 
-import com.atuan.JobHunter.domain.dto.ResponseLoginDTO;
+import com.atuan.JobHunter.domain.response.ResponseLoginDTO;
 import com.nimbusds.jose.util.Base64;
 
 @Service

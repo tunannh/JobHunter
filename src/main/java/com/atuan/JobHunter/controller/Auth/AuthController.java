@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.atuan.JobHunter.domain.User;
-import com.atuan.JobHunter.domain.dto.LoginDTO;
-import com.atuan.JobHunter.domain.dto.ResponseLoginDTO;
+import com.atuan.JobHunter.domain.request.LoginDTO;
+import com.atuan.JobHunter.domain.response.ResponseLoginDTO;
 import com.atuan.JobHunter.service.UserService;
 import com.atuan.JobHunter.util.JwtUtil;
 import com.atuan.JobHunter.util.annotation.ApiMessage;

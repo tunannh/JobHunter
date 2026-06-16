@@ -1,4 +1,4 @@
-package com.atuan.JobHunter.domain.dto;
+package com.atuan.JobHunter.domain.request;
 
 import jakarta.validation.constraints.NotBlank;
 

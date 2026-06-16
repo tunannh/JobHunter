@@ -1,29 +1,36 @@
 package com.atuan.JobHunter.service;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import com.atuan.JobHunter.domain.Company;
 import com.atuan.JobHunter.domain.User;
-import com.atuan.JobHunter.domain.dto.CreateUserDTO;
-import com.atuan.JobHunter.domain.dto.FetchUserDTO;
-import com.atuan.JobHunter.domain.dto.Meta;
-import com.atuan.JobHunter.domain.dto.ResponsePaginationDTO;
+import com.atuan.JobHunter.domain.response.ResCreateUserDTO;
+import com.atuan.JobHunter.domain.response.ResFetchUserDTO;
+import com.atuan.JobHunter.domain.response.ResCompanyForUser;
+import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
 import com.atuan.JobHunter.repository.UserRepository;
 import com.atuan.JobHunter.util.exceptionHandler.NotExistsException;
 
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final CompanyService companyService;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, CompanyService companyService) {
+        this.companyService = companyService;
         this.userRepository = userRepository;
     }
 
     public User handleSaveUser(User user) {
+        if (user.getCompany() != null) {
+            Company company = this.companyService.getCompanyById(user.getCompany().getId());
+            user.setCompany(company);
+        }
         return this.userRepository.save(user);
     }
 
@@ -48,27 +55,36 @@ public class UserService {
         if (pageUser == null) {
             throw new NotExistsException("Không tìm thấy user");
         }
-        Meta meta = new Meta();
+        ResponsePaginationDTO response = new ResponsePaginationDTO();
+        ResponsePaginationDTO.Meta meta = response.new Meta();
         meta.setCurrentPage(pageUser.getNumber());
         meta.setLimit(pageUser.getSize());
         meta.setTotalPage(pageUser.getTotalPages());
         meta.setTotalElements(pageUser.getTotalElements());
 
-        ResponsePaginationDTO reponse = new ResponsePaginationDTO();
+        List<ResFetchUserDTO> result = new ArrayList<>();
+        for (User user : pageUser.getContent()) {
+            ResCompanyForUser resCompanyForUser = new ResCompanyForUser();
+            if (user.getCompany() != null) {
+                resCompanyForUser.setId(user.getCompany().getId());
+                resCompanyForUser.setName(user.getCompany().getName());
+            } else {
+                resCompanyForUser = null;
+            }
+            ResFetchUserDTO fetchUserDTO = new ResFetchUserDTO(user.getId(),
+                    user.getName(),
+                    user.getEmail(),
+                    user.getAge(),
+                    user.getGender(),
+                    user.getAddress(),
+                    user.getCreatedAt(), user.getCreatedBy(), user.getUpdatedAt(), user.getUpdatedBy(),
+                    resCompanyForUser);
+            result.add(fetchUserDTO);
+        }
 
-        List<FetchUserDTO> result = pageUser.getContent().stream().map(user -> new FetchUserDTO(
-                user.getId(),
-                user.getName(),
-                user.getEmail(),
-                user.getAge(),
-                user.getGender(),
-                user.getAddress(),
-                user.getCreatedAt(), user.getCreatedBy(), user.getUpdatedAt(), user.getUpdatedBy()))
-                .collect(Collectors.toList());
-
-        reponse.setMeta(meta);
-        reponse.setResult(result);
-        return reponse;
+        response.setMeta(meta);
+        response.setResult(result);
+        return response;
     }
 
     public User handleUpdateUser(User putUser, long id) {
@@ -77,6 +93,10 @@ public class UserService {
         userToUpdate.setAge(putUser.getAge());
         userToUpdate.setAddress(putUser.getAddress());
         userToUpdate.setGender(putUser.getGender());
+        if (putUser.getCompany() != null) {
+            Company company = this.companyService.getCompanyById(putUser.getCompany().getId());
+            userToUpdate.setCompany(company);
+        }
         return this.userRepository.save(userToUpdate);
     }
 
@@ -92,29 +112,44 @@ public class UserService {
         return this.userRepository.findByEmail(email);
     };
 
-    public CreateUserDTO handleCreateUserDTO(User user) {
-        CreateUserDTO userDTO = new CreateUserDTO();
+    public ResCreateUserDTO handleCreateUserDTO(User user) {
+        ResCreateUserDTO userDTO = new ResCreateUserDTO();
         userDTO.setId(user.getId());
         userDTO.setName(user.getName());
         userDTO.setEmail(user.getEmail());
         userDTO.setAddress(user.getAddress());
         userDTO.setGender(user.getGender());
+        userDTO.setAge(user.getAge());
         userDTO.setCreatedAt(user.getCreatedAt());
         userDTO.setCreatedBy(user.getCreatedBy());
+        if (user.getCompany() != null) {
+            Company company = this.companyService.getCompanyById(user.getCompany().getId());
+            ResCompanyForUser companyForUser = new ResCompanyForUser();
+            companyForUser.setId(company.getId());
+            companyForUser.setName(company.getName());
+            userDTO.setCompany(companyForUser);
+        }
         return userDTO;
     }
 
-    public FetchUserDTO fetchUserDTO(User user) {
-        FetchUserDTO userDTO = new FetchUserDTO();
+    public ResFetchUserDTO fetchUserDTO(User user) {
+        ResFetchUserDTO userDTO = new ResFetchUserDTO();
         userDTO.setId(user.getId());
         userDTO.setName(user.getName());
         userDTO.setEmail(user.getEmail());
         userDTO.setAddress(user.getAddress());
         userDTO.setGender(user.getGender());
+        userDTO.setAge(user.getAge());
         userDTO.setCreatedAt(user.getCreatedAt());
         userDTO.setCreatedBy(user.getCreatedBy());
         userDTO.setUpdatedAt(user.getUpdatedAt());
         userDTO.setUpdatedBy(user.getUpdatedBy());
+        if (user.getCompany() != null) {
+            ResCompanyForUser companyForUser = new ResCompanyForUser();
+            companyForUser.setId(user.getCompany().getId());
+            companyForUser.setName(user.getCompany().getName());
+            userDTO.setCompany(companyForUser);
+        }
         return userDTO;
     }
 
