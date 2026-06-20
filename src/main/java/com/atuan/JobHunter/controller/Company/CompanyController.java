@@ -1,4 +1,4 @@
-package com.atuan.JobHunter.controller.Company;
+package com.atuan.JobHunter.controller.company;
 
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -34,7 +34,6 @@ public class CompanyController {
 
     @GetMapping("/companies")
     public ResponseEntity<ResponsePaginationDTO> fetchAllCompany(Pageable pageable) {
-
         ResponsePaginationDTO response = this.companyService.getAllCompany(pageable);
         return ResponseEntity.ok(response);
     }

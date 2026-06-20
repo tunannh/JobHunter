@@ -1,4 +1,4 @@
-package com.atuan.JobHunter.controller.Auth;
+package com.atuan.JobHunter.controller.auth;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;

@@ -47,6 +47,10 @@ public class Company {
     @JsonIgnore
     private List<User> user;
 
+    @OneToMany(mappedBy = "company", fetch = FetchType.LAZY)
+    @JsonIgnore
+    private List<Job> jobs;
+
     @PrePersist
     public void beforeCreateCompany() {
         this.createdBy = JwtUtil.getCurrentUserLogin().isPresent() ? JwtUtil.getCurrentUserLogin().get() : null;
