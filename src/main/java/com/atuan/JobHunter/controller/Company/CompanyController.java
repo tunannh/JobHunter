@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.atuan.JobHunter.domain.Company;
-import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
+import com.atuan.JobHunter.domain.response.ResPaginationDTO;
 import com.atuan.JobHunter.service.CompanyService;
 
 import jakarta.validation.Valid;
@@ -33,8 +33,8 @@ public class CompanyController {
     }
 
     @GetMapping("/companies")
-    public ResponseEntity<ResponsePaginationDTO> fetchAllCompany(Pageable pageable) {
-        ResponsePaginationDTO response = this.companyService.getAllCompany(pageable);
+    public ResponseEntity<ResPaginationDTO> fetchAllCompany(Pageable pageable) {
+        ResPaginationDTO response = this.companyService.getAllCompany(pageable);
         return ResponseEntity.ok(response);
     }
 

@@ -1,4 +1,4 @@
-package com.atuan.JobHunter.domain;
+package com.atuan.JobHunter.domain.response;
 
 import lombok.*;
 import java.time.LocalDateTime;

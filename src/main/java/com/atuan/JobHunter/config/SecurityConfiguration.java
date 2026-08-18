@@ -48,7 +48,7 @@ public class SecurityConfiguration {
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login", "/auth/refresh_token").permitAll()
+                        .requestMatchers("/", "/auth/login", "/auth/refresh_token", "/storage/**").permitAll()
                         .anyRequest().authenticated())
                 // .anyRequest().permitAll())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults())

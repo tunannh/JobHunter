@@ -11,7 +11,7 @@ import org.springframework.http.server.ServletServerHttpResponse;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
-import com.atuan.JobHunter.domain.ApiResponse;
+import com.atuan.JobHunter.domain.response.ApiResponse;
 import com.atuan.JobHunter.util.annotation.ApiMessage;
 
 import jakarta.servlet.http.HttpServletResponse;

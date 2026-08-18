@@ -11,8 +11,8 @@ import com.atuan.JobHunter.domain.Company;
 import com.atuan.JobHunter.domain.User;
 import com.atuan.JobHunter.domain.response.ResCreateUserDTO;
 import com.atuan.JobHunter.domain.response.ResFetchUserDTO;
+import com.atuan.JobHunter.domain.response.ResPaginationDTO;
 import com.atuan.JobHunter.domain.response.ResCompanyForUser;
-import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
 import com.atuan.JobHunter.repository.UserRepository;
 import com.atuan.JobHunter.util.exceptionHandler.NotExistsException;
 
@@ -50,13 +50,10 @@ public class UserService {
         return user;
     }
 
-    public ResponsePaginationDTO handleGetAllUsers(Pageable pageable) {
+    public ResPaginationDTO handleGetAllUsers(Pageable pageable) {
         Page<User> pageUser = this.userRepository.findAll(pageable);
-        if (pageUser == null) {
-            throw new NotExistsException("Không tìm thấy user");
-        }
-        ResponsePaginationDTO response = new ResponsePaginationDTO();
-        ResponsePaginationDTO.Meta meta = response.new Meta();
+        ResPaginationDTO response = new ResPaginationDTO();
+        ResPaginationDTO.Meta meta = new ResPaginationDTO.Meta();
         meta.setCurrentPage(pageUser.getNumber());
         meta.setLimit(pageUser.getSize());
         meta.setTotalPage(pageUser.getTotalPages());

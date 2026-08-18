@@ -5,7 +5,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.atuan.JobHunter.domain.Skill;
-import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
+import com.atuan.JobHunter.domain.response.ResPaginationDTO;
 import com.atuan.JobHunter.repository.SkillRepository;
 import com.atuan.JobHunter.util.exceptionHandler.NotExistsException;
 
@@ -39,10 +39,10 @@ public class SkillService {
         return this.skillRepository.save(currentSkillDB);
     }
 
-    public ResponsePaginationDTO handleGetAllSkill(Pageable pageable) {
+    public ResPaginationDTO handleGetAllSkill(Pageable pageable) {
         Page<Skill> pageSkill = this.skillRepository.findAll(pageable);
-        ResponsePaginationDTO responsePaginationDTO = new ResponsePaginationDTO();
-        ResponsePaginationDTO.Meta meta = responsePaginationDTO.new Meta();
+        ResPaginationDTO responsePaginationDTO = new ResPaginationDTO();
+        ResPaginationDTO.Meta meta = new ResPaginationDTO.Meta();
         meta.setCurrentPage(pageable.getPageNumber());
         meta.setLimit(pageable.getPageSize());
         meta.setTotalPage(pageSkill.getTotalPages());

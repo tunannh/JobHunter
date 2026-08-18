@@ -5,13 +5,13 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class ResponsePaginationDTO {
+public class ResPaginationDTO {
     private Meta meta;
     private Object result;
 
     @Getter
     @Setter
-    public class Meta {
+    public static class Meta {
         private int currentPage;
         private int limit;
         private int totalPage;

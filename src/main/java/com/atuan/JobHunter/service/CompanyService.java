@@ -7,7 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.atuan.JobHunter.domain.Company;
-import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
+import com.atuan.JobHunter.domain.response.ResPaginationDTO;
 import com.atuan.JobHunter.repository.CompanyRepository;
 import com.atuan.JobHunter.util.exceptionHandler.NotExistsException;
 
@@ -25,10 +25,10 @@ public class CompanyService {
         return company;
     }
 
-    public ResponsePaginationDTO getAllCompany(Pageable pageable) {
+    public ResPaginationDTO getAllCompany(Pageable pageable) {
         Page<Company> pageCompany = this.companyRepository.findAll(pageable);
-        ResponsePaginationDTO response = new ResponsePaginationDTO();
-        ResponsePaginationDTO.Meta meta = response.new Meta();
+        ResPaginationDTO response = new ResPaginationDTO();
+        ResPaginationDTO.Meta meta = new ResPaginationDTO.Meta();
         meta.setCurrentPage(pageable.getPageNumber());
         meta.setLimit(pageable.getPageSize());
         meta.setTotalPage(pageCompany.getTotalPages());

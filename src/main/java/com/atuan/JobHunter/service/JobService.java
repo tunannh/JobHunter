@@ -3,11 +3,14 @@ package com.atuan.JobHunter.service;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.atuan.JobHunter.domain.Job;
 import com.atuan.JobHunter.domain.Skill;
 import com.atuan.JobHunter.domain.response.ResCreateJobDTO;
+import com.atuan.JobHunter.domain.response.ResPaginationDTO;
 import com.atuan.JobHunter.repository.JobRepository;
 import com.atuan.JobHunter.repository.SkillRepository;
 import com.atuan.JobHunter.util.exceptionHandler.NotExistsException;
@@ -77,5 +80,22 @@ public class JobService {
             resCreateJobDTO.setSkills(listSkills);
         }
         return resCreateJobDTO;
+    }
+
+    public void handleDeleteJob(long id) {
+        this.jobRepository.deleteById(id);
+    }
+
+    public ResPaginationDTO handleGetAllJob(Pageable pageable) {
+        Page<Job> pageJobs = this.jobRepository.findAll(pageable);
+        ResPaginationDTO resPaginationDTO = new ResPaginationDTO();
+        ResPaginationDTO.Meta meta = new ResPaginationDTO.Meta();
+        meta.setCurrentPage(pageable.getPageNumber());
+        meta.setLimit(pageable.getPageSize());
+        meta.setTotalElements(pageJobs.getTotalElements());
+        meta.setTotalPage(pageJobs.getTotalPages());
+        resPaginationDTO.setMeta(meta);
+        resPaginationDTO.setResult(pageJobs.getContent());
+        return resPaginationDTO;
     }
 }

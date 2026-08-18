@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.atuan.JobHunter.domain.Skill;
-import com.atuan.JobHunter.domain.response.ResponsePaginationDTO;
+import com.atuan.JobHunter.domain.response.ResPaginationDTO;
 import com.atuan.JobHunter.service.SkillService;
 import com.atuan.JobHunter.util.annotation.ApiMessage;
 import com.atuan.JobHunter.util.exceptionHandler.EmailAlreadyExistsException;
@@ -45,8 +45,8 @@ public class SkillController {
 
     @GetMapping("/skills")
     @ApiMessage("Lấy tất cả skill")
-    public ResponseEntity<ResponsePaginationDTO> getAllSkills(Pageable pageable) {
-        ResponsePaginationDTO response = this.skillService.handleGetAllSkill(pageable);
+    public ResponseEntity<ResPaginationDTO> getAllSkills(Pageable pageable) {
+        ResPaginationDTO response = this.skillService.handleGetAllSkill(pageable);
         return ResponseEntity.ok(response);
     }
 
