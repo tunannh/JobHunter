@@ -53,14 +53,14 @@ public class JobService {
         currentjob.setEndDate(job.getEndDate());
 
         if (job.getSkills() != null) {
-            List<Long> listId = job.getSkills().stream().map(Skill::getId).collect(Collectors.toList());
+            List<Long> listId = job.getSkills().stream().map(skill -> skill.getId()).collect(Collectors.toList());
             List<Skill> skills = this.skillRepository.findByIdIn(listId);
             currentjob.setSkills(skills);
         }
         return this.jobRepository.save(currentjob);
     }
 
-    public ResCreateJobDTO handleResponseCreateJob(Job job) {
+    public ResCreateJobDTO handleCreateJob(Job job) {
         ResCreateJobDTO resCreateJobDTO = new ResCreateJobDTO();
         resCreateJobDTO.setId(job.getId());
         resCreateJobDTO.setName(job.getName());

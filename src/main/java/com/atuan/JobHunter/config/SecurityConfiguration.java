@@ -44,11 +44,15 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
             CustomAuthenticationEntryPoint customAuthenticationEntryPoint) throws Exception {
+
+        String[] whitelistedEndpoints = {
+                "/", "/auth/login", "/auth/refresh_token", "/storage/**", "/companies/**", "/jobs/**"
+        };
         http
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/auth/login", "/auth/refresh_token", "/storage/**").permitAll()
+                        .requestMatchers(whitelistedEndpoints).permitAll()
                         .anyRequest().authenticated())
                 // .anyRequest().permitAll())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults())

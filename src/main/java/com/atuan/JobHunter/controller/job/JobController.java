@@ -31,7 +31,7 @@ public class JobController {
     @ApiMessage("Tạo job thành công")
     public ResponseEntity<ResCreateJobDTO> postCreateJob(@RequestBody @Valid Job newJob) {
         Job savedJob = this.jobService.handleSaveJob(newJob);
-        ResCreateJobDTO resCreateJobDTO = this.jobService.handleResponseCreateJob(savedJob);
+        ResCreateJobDTO resCreateJobDTO = this.jobService.handleCreateJob(savedJob);
         return ResponseEntity.status(201).body(resCreateJobDTO);
     }
 
@@ -39,7 +39,7 @@ public class JobController {
     @ApiMessage("Cập nhật job thành công")
     public ResponseEntity<ResCreateJobDTO> postUpdateJob(@RequestBody @Valid Job newJob, @PathVariable("id") long id) {
         Job updatedJob = this.jobService.handleUpdateJob(newJob, id);
-        ResCreateJobDTO resCreateJobDTO = this.jobService.handleResponseCreateJob(updatedJob);
+        ResCreateJobDTO resCreateJobDTO = this.jobService.handleCreateJob(updatedJob);
         return ResponseEntity.status(201).body(resCreateJobDTO);
     }
 

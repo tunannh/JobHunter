@@ -16,6 +16,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -27,11 +28,14 @@ public class Resume {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+
+    @NotBlank(message = "Email không được để trống")
     private String email;
 
     @Enumerated(EnumType.STRING)
     private EnumResumeStatus status;
 
+    @NotBlank(message = "file path không được để trống")
     private String filePath;
 
     private Instant createdAt;

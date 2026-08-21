@@ -12,6 +12,7 @@ import com.atuan.JobHunter.domain.response.ResFetchResumeDTO;
 import com.atuan.JobHunter.domain.response.ResPaginationDTO;
 import com.atuan.JobHunter.domain.response.ResumeResponse;
 import com.atuan.JobHunter.repository.ResumeRepository;
+import com.atuan.JobHunter.util.exceptionHandler.IdInvalidException;
 import com.atuan.JobHunter.util.exceptionHandler.NotExistsException;
 
 @Service
@@ -32,6 +33,9 @@ public class ResumeService {
     }
 
     public void handleCreateResume(Resume resume) {
+        if (resume.getUser() == null || resume.getJob() == null) {
+            throw new IdInvalidException("User and Job must not be null");
+        }
         this.userService.handleGetUserById(resume.getUser().getId());
         this.jobService.handleGetJobById(resume.getJob().getId());
         this.resumeRepository.save(resume);

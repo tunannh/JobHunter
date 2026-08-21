@@ -19,7 +19,9 @@ import com.atuan.JobHunter.domain.response.ApiResponse;
 @RestControllerAdvice
 public class GlobalException {
         // Xử lý lỗi validation khi có @Valid trong request body
-        @ExceptionHandler(value = MethodArgumentNotValidException.class)
+        @ExceptionHandler(value = { MethodArgumentNotValidException.class,
+                        IdInvalidException.class,
+        })
         public ResponseEntity<ApiResponse<Void>> handleValidationException(MethodArgumentNotValidException ex) {
                 List<String> errorMessage = ex.getBindingResult().getFieldErrors().stream()
                                 .map(error -> error.getDefaultMessage())
@@ -42,7 +44,8 @@ public class GlobalException {
                         UsernameNotFoundException.class,
                         BadCredentialsException.class,
                         MethodArgumentTypeMismatchException.class,
-                        EmailAlreadyExistsException.class
+                        EmailAlreadyExistsException.class,
+                        IllegalArgumentException.class,
         })
         public ResponseEntity<ApiResponse<Void>> handleUserAuthenticationException(Exception ex) {
                 ApiResponse<Void> apiResponse = ApiResponse.<Void>builder()
